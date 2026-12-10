@@ -1,6 +1,9 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
+
+const here = fileURLToPath(new URL('.', import.meta.url));
 
 function copyRecursive(srcDir: string, destDir: string): void {
   if (!fs.existsSync(srcDir)) {
@@ -30,9 +33,8 @@ function main() {
 
   fs.mkdirSync(resolvedOutDir, { recursive: true });
 
-  const cwd = process.cwd();
-  const gameSrc = path.join(cwd, 'game');
-  const screenshotsSrc = path.join(cwd, 'screenshots');
+  const gameSrc = path.join(here, 'game');
+  const screenshotsSrc = path.join(here, 'screenshots');
 
   copyRecursive(gameSrc, path.join(resolvedOutDir, 'game'));
   copyRecursive(screenshotsSrc, path.join(resolvedOutDir, 'screenshots'));
